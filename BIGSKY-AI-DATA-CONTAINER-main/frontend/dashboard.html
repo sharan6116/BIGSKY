@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — BIGSKY AI DATA CONTAINER</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="ambient-bg"></div>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="dashboard-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a href="index.html" class="brand">
+          <img src="assets/logo.svg" alt="BigSky Logo" class="brand-logo" />
+          <span class="brand-text">
+            <span class="brand-name">BIGSKY AI</span>
+            <span class="brand-sub">Data Container</span>
+          </span>
+        </a>
+      </div>
+
+      <ul class="sidebar-nav">
+        <li>
+          <button type="button" class="sidebar-item-btn active" data-view="overview">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="14" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" />
+            </svg>
+            Overview
+          </button>
+        </li>
+        <li>
+          <button type="button" class="sidebar-item-btn" data-view="files">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+            </svg>
+            My Files
+          </button>
+        </li>
+        <li>
+          <button type="button" class="sidebar-item-btn" data-view="upload">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="17 8 12 3 7 8" /><line x1="12" y1="3" x2="12" y2="15" />
+            </svg>
+            Upload Files
+          </button>
+        </li>
+        <li>
+          <button type="button" class="sidebar-item-btn" data-view="recent">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" />
+            </svg>
+            Recent Files
+          </button>
+        </li>
+        <li>
+          <button type="button" class="sidebar-item-btn" data-view="metadata">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" />
+            </svg>
+            File Metadata
+          </button>
+        </li>
+        <li>
+          <button type="button" class="sidebar-item-btn" data-view="settings">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.04 1.4 1.13H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+            Settings
+          </button>
+        </li>
+      </ul>
+
+      <div class="sidebar-storage-mini">
+        <div class="sidebar-storage-mini-top">
+          <span>Storage</span>
+          <span id="sidebarStoragePercent">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="sidebarStorageBar" style="width: 0%;"></div>
+        </div>
+        <div id="sidebarStorageText" style="font-size: 0.74rem; color: var(--text-muted); margin-top: 0.45rem;">
+          0 B / 5 GB
+        </div>
+      </div>
+
+      <button type="button" class="sidebar-item-btn logout-btn" id="logoutBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+          <polyline points="16 17 21 12 16 7" /><line x1="21" y1="12" x2="9" y2="12" />
+        </svg>
+        Logout
+      </button>
+    </aside>
+
+    <div class="dashboard-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-btn" id="sidebarToggleBtn" aria-label="Toggle sidebar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <h1 class="topbar-title" id="topbarTitle">Overview</h1>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" class="btn btn-primary btn-sm" id="quickUploadTopBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="17 8 12 3 7 8" /><line x1="12" y1="3" x2="12" y2="15" />
+            </svg>
+            Quick Upload
+          </button>
+          <div class="user-pill">
+            <div class="user-avatar" id="userAvatar">U</div>
+            <div class="user-pill-info">
+              <strong id="userDisplayName">Loading...</strong>
+              <span id="userDisplayEmail">...</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="dashboard-content">
+        <!-- OVERVIEW VIEW -->
+        <section class="view-panel active" id="view-overview">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div>
+                <div class="stat-label">Total Files</div>
+                <div class="stat-value" id="statTotalFiles">0</div>
+                <div class="stat-sub">Stored in MinIO</div>
+              </div>
+              <div class="stat-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div>
+                <div class="stat-label">Total Storage Used</div>
+                <div class="stat-value" id="statStorageUsed">0 B</div>
+                <div class="stat-sub" id="statUsagePercentSub">0% of quota</div>
+              </div>
+              <div class="stat-icon" style="color: #c084fc; border-color: rgba(168, 85, 247, 0.3); background: rgba(168, 85, 247, 0.12);">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <ellipse cx="12" cy="5" rx="9" ry="3" />
+                  <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
+                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div>
+                <div class="stat-label">Recent Uploads</div>
+                <div class="stat-value" id="statRecentUploads">0</div>
+                <div class="stat-sub">Last 7 days</div>
+              </div>
+              <div class="stat-icon" style="color: #6ee7b7; border-color: rgba(16, 185, 129, 0.3); background: rgba(16, 185, 129, 0.12);">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+                  <polyline points="17 6 23 6 23 12" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div>
+                <div class="stat-label">Storage Available</div>
+                <div class="stat-value" id="statStorageAvailable">5 GB</div>
+                <div class="stat-sub" id="statQuotaTotalSub">5 GB total capacity</div>
+              </div>
+              <div class="stat-icon" style="color: #a5b4fc; border-color: rgba(99, 102, 241, 0.3); background: rgba(99, 102, 241, 0.12);">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-card storage-banner">
+            <div class="storage-banner-bar">
+              <div class="storage-banner-labels">
+                <strong>Cloud Storage Capacity</strong>
+                <span id="overviewStorageDetail">0 B used of 5 GB</span>
+              </div>
+              <div class="progress-track" style="height: 11px;">
+                <div class="progress-fill" id="overviewStorageBar" style="width: 0%;"></div>
+              </div>
+            </div>
+            <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+              <button type="button" class="btn btn-primary btn-sm" id="overviewQuickUploadBtn">Upload New Files</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="overviewManageFilesBtn">Manage All Files</button>
+            </div>
+          </div>
+
+          <div class="overview-grid">
+            <div class="panel-card">
+              <div class="panel-header">
+                <h2>Recent Files</h2>
+                <button type="button" class="btn btn-secondary btn-sm" id="viewAllFilesLinkBtn">View All</button>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>File Name</th>
+                      <th>Size</th>
+                      <th>Uploaded</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="overviewRecentFilesBody">
+                    <tr><td colspan="4" class="empty-state">Loading files...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 1.35rem;">
+              <div class="panel-card">
+                <div class="panel-header">
+                  <h3>File Type Distribution</h3>
+                </div>
+                <div class="dist-list" id="distributionList">
+                  <div class="empty-state" style="padding: 1rem;">No files stored yet.</div>
+                </div>
+              </div>
+
+              <div class="panel-card">
+                <div class="panel-header">
+                  <h3>Recent Activity</h3>
+                </div>
+                <div class="activity-list" id="activityList">
+                  <div class="empty-state" style="padding: 1rem;">Loading activity...</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- MY FILES VIEW -->
+        <section class="view-panel" id="view-files">
+          <div class="panel-card">
+            <div class="toolbar">
+              <div class="toolbar-filters">
+                <div class="search-input-wrap">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  </svg>
+                  <input type="text" id="fileSearchInput" class="form-control" placeholder="Search files by name or MIME..." />
+                </div>
+
+                <select id="fileTypeFilter" class="select-control" aria-label="Filter by file type">
+                  <option value="all">All File Types</option>
+                  <option value="Documents">Documents</option>
+                  <option value="Images">Images</option>
+                  <option value="Data & Sheets">Data & Sheets</option>
+                  <option value="Archives">Archives</option>
+                  <option value="Media">Media</option>
+                  <option value="Other">Other</option>
+                </select>
+
+                <select id="fileSortBy" class="select-control" aria-label="Sort files by">
+                  <option value="date">Sort by Date</option>
+                  <option value="name">Sort by Name</option>
+                  <option value="size">Sort by Size</option>
+                </select>
+
+                <select id="fileSortOrder" class="select-control" aria-label="Sort order">
+                  <option value="desc">Descending</option>
+                  <option value="asc">Ascending</option>
+                </select>
+              </div>
+
+              <div style="display: flex; gap: 0.5rem; align-items: center;">
+                <button type="button" class="btn btn-secondary btn-sm" id="toggleViewModeBtn" title="Switch Table/Grid view">
+                  Grid View
+                </button>
+                <button type="button" class="btn btn-primary btn-sm" id="myFilesUploadBtn">+ Upload</button>
+              </div>
+            </div>
+
+            <div id="myFilesTableContainer" class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Icon</th>
+                    <th>File Name</th>
+                    <th>File Type</th>
+                    <th>File Size</th>
+                    <th>Upload Date</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="myFilesTableBody">
+                  <tr><td colspan="6" class="empty-state">Loading files...</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div id="myFilesGridContainer" class="files-grid" style="display: none;"></div>
+          </div>
+        </section>
+
+        <!-- UPLOAD FILES VIEW -->
+        <section class="view-panel" id="view-upload">
+          <div class="panel-card">
+            <div class="panel-header">
+              <h2>Upload Files to MinIO Cloud</h2>
+              <span style="font-size: 0.82rem; color: var(--text-muted);">Supports PDF, DOCX, TXT, CSV, XLSX, JPG, PNG, ZIP, MP4 &amp; more</span>
+            </div>
+
+            <div class="dropzone" id="uploadDropzone">
+              <div class="dropzone-icon">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="17 8 12 3 7 8" /><line x1="12" y1="3" x2="12" y2="15" />
+                </svg>
+              </div>
+              <h3 style="font-size: 1.15rem; margin-bottom: 0.4rem;">Drag &amp; Drop files here</h3>
+              <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.25rem;">
+                Select multiple files at once. Files are encrypted in transit and stored in your isolated MinIO object namespace.
+              </p>
+              <input type="file" id="fileInputHidden" multiple hidden />
+              <button type="button" class="btn btn-primary" id="browseFilesBtn">Browse Files</button>
+            </div>
+
+            <div id="uploadControlsBar" style="display: none; margin-top: 1.25rem; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
+              <div id="uploadQueueSummary" style="font-size: 0.9rem; color: var(--text-secondary);"></div>
+              <div style="display: flex; gap: 0.65rem;">
+                <button type="button" class="btn btn-secondary btn-sm" id="clearQueueBtn">Clear Queue</button>
+                <button type="button" class="btn btn-primary btn-sm" id="startUploadBtn">Upload All Files</button>
+              </div>
+            </div>
+
+            <div class="upload-queue" id="uploadQueueList"></div>
+          </div>
+        </section>
+
+        <!-- RECENT FILES VIEW -->
+        <section class="view-panel" id="view-recent">
+          <div class="panel-card">
+            <div class="panel-header">
+              <h2>Recently Uploaded Files</h2>
+              <button type="button" class="btn btn-secondary btn-sm" id="refreshRecentBtn">Refresh</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Icon</th>
+                    <th>File Name</th>
+                    <th>File Type</th>
+                    <th>File Size</th>
+                    <th>Upload Date</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="recentFilesTableBody">
+                  <tr><td colspan="6" class="empty-state">Loading recent files...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- FILE METADATA VIEW -->
+        <section class="view-panel" id="view-metadata">
+          <div class="metadata-layout">
+            <div class="panel-card">
+              <div class="panel-header">
+                <h3>Select a File</h3>
+              </div>
+              <input type="text" id="metadataSearchInput" class="form-control" placeholder="Filter files..." style="margin-bottom: 0.85rem;" />
+              <div class="metadata-picker-list" id="metadataPickerList">
+                <div class="empty-state" style="padding: 1rem;">No files available.</div>
+              </div>
+            </div>
+
+            <div class="panel-card" id="metadataDetailsPanel">
+              <div class="panel-header">
+                <div>
+                  <h2>File Metadata Inspector</h2>
+                  <p style="font-size: 0.82rem; color: var(--text-muted);">Live attributes retrieved from FastAPI and MinIO object headers</p>
+                </div>
+                <div id="metadataActionButtons" style="display: none; gap: 0.5rem;">
+                  <button type="button" class="btn btn-secondary btn-sm" id="metaPreviewBtn">Preview</button>
+                  <button type="button" class="btn btn-primary btn-sm" id="metaDownloadBtn">Download</button>
+                  <button type="button" class="btn btn-danger btn-sm" id="metaDeleteBtn">Delete</button>
+                </div>
+              </div>
+
+              <div id="metadataEmptyState" class="empty-state">
+                Select a file from the left panel or click "View Details" on any file to inspect its live MinIO metadata.
+              </div>
+
+              <div class="metadata-grid" id="metadataFieldsGrid" style="display: none;">
+                <div class="meta-field">
+                  <div class="meta-field-label">File Name</div>
+                  <div class="meta-field-value" id="metaFileName">—</div>
+                </div>
+                <div class="meta-field">
+                  <div class="meta-field-label">File Size</div>
+                  <div class="meta-field-value" id="metaFileSize">—</div>
+                </div>
+                <div class="meta-field">
+                  <div class="meta-field-label">MIME Type</div>
+                  <div class="meta-field-value" id="metaMimeType">—</div>
+                </div>
+                <div class="meta-field">
+                  <div class="meta-field-label">Upload Date</div>
+                  <div class="meta-field-value" id="metaUploadDate">—</div>
+                </div>
+                <div class="meta-field">
+                  <div class="meta-field-label">Last Modified Date</div>
+                  <div class="meta-field-value" id="metaLastModified">—</div>
+                </div>
+                <div class="meta-field">
+                  <div class="meta-field-label">ETag</div>
+                  <div class="meta-field-value" id="metaEtag">—</div>
+                </div>
+                <div class="meta-field">
+                  <div class="meta-field-label">Storage Bucket</div>
+                  <div class="meta-field-value" id="metaBucket">—</div>
+                </div>
+                <div class="meta-field">
+                  <div class="meta-field-label">Object Key</div>
+                  <div class="meta-field-value" id="metaObjectKey">—</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SETTINGS VIEW -->
+        <section class="view-panel" id="view-settings">
+          <div class="settings-grid">
+            <div class="panel-card">
+              <div class="panel-header">
+                <h2>Account Profile</h2>
+              </div>
+              <div class="metadata-grid" style="grid-template-columns: 1fr;">
+                <div class="meta-field">
+                  <div class="meta-field-label">Username</div>
+                  <div class="meta-field-value" id="settingsUsername">—</div>
+                </div>
+                <div class="meta-field">
+                  <div class="meta-field-label">Email Address</div>
+                  <div class="meta-field-value" id="settingsEmail">—</div>
+                </div>
+                <div class="meta-field">
+                  <div class="meta-field-label">Account Created</div>
+                  <div class="meta-field-value" id="settingsCreatedAt">—</div>
+                </div>
+                <div class="meta-field">
+                  <div class="meta-field-label">User ID</div>
+                  <div class="meta-field-value" id="settingsUserId">—</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-header">
+                <h2>Security &amp; Password</h2>
+              </div>
+              <div id="settingsAlert" class="alert"></div>
+              <form id="changePasswordForm">
+                <div class="form-group">
+                  <label class="form-label" for="currentPassword">Current Password</label>
+                  <input type="password" id="currentPassword" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="newPassword">New Password</label>
+                  <input type="password" id="newPassword" class="form-control" placeholder="Minimum 8 characters" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="confirmNewPassword">Confirm New Password</label>
+                  <input type="password" id="confirmNewPassword" class="form-control" required />
+                </div>
+                <button type="submit" id="savePasswordBtn" class="btn btn-primary">Update Password</button>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- FILE PREVIEW MODAL -->
+  <div class="modal-backdrop" id="previewModal">
+    <div class="glass-card modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 id="previewModalTitle">File Preview</h3>
+          <div id="previewModalSub" style="font-size: 0.78rem; color: var(--text-muted);"></div>
+        </div>
+        <button type="button" class="btn-icon" id="closePreviewModalBtn" aria-label="Close preview">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="preview-container" id="previewModalBody"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-sm" id="previewCloseFooterBtn">Close</button>
+        <button type="button" class="btn btn-primary btn-sm" id="previewDownloadBtn">Download Original</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DELETE CONFIRMATION MODAL -->
+  <div class="modal-backdrop" id="deleteModal">
+    <div class="glass-card modal-card small">
+      <div class="modal-header">
+        <h3>Confirm Deletion</h3>
+        <button type="button" class="btn-icon" id="closeDeleteModalBtn" aria-label="Close delete confirmation">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="color: var(--text-secondary); font-size: 0.94rem;">
+          Are you sure you want to permanently delete <strong id="deleteFileNameText" style="color: #ffffff;"></strong>?
+        </p>
+        <p style="color: #fca5a5; font-size: 0.82rem; margin-top: 0.6rem;">
+          This action removes the object from MinIO storage and cannot be undone.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-sm" id="cancelDeleteBtn">Cancel</button>
+        <button type="button" class="btn btn-danger btn-sm" id="confirmDeleteBtn">Delete File</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BIGSKY AI DATA CONTAINER — Your Data. Your Cloud. Your Control.</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="ambient-bg"></div>
+
+  <header class="navbar">
+    <div class="container">
+      <div class="navbar-inner">
+        <a href="index.html" class="brand" aria-label="BIGSKY AI DATA CONTAINER Home">
+          <img src="assets/logo.svg" alt="BigSky Logo" class="brand-logo" />
+          <span class="brand-text">
+            <span class="brand-name">BIGSKY AI</span>
+            <span class="brand-sub">Data Container</span>
+          </span>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <a href="login.html" class="btn btn-secondary btn-sm">Login</a>
+          <a href="signup.html" class="btn btn-primary btn-sm">Sign Up</a>
+        </div>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="nav-drawer" id="navDrawer">
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+        <a href="login.html">Login</a>
+        <a href="signup.html" class="btn btn-primary btn-sm" style="width: fit-content;">Sign Up</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badge">
+            <span class="hero-badge-dot"></span>
+            <span>S3-Compatible MinIO Object Storage Platform</span>
+          </div>
+          <h1 class="hero-title">
+            Your Data. <span class="gradient-text">Your Cloud.</span> Your Control.
+          </h1>
+          <p class="hero-subtitle">
+            Secure, scalable and intelligent file storage powered by modern cloud-native technology.
+          </p>
+          <div class="hero-cta">
+            <a href="signup.html" id="heroGetStartedBtn" class="btn btn-primary">
+              Get Started
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+            <a href="#features" class="btn btn-secondary">Explore Features</a>
+          </div>
+          <div class="hero-metrics">
+            <div class="hero-metric">
+              <strong>Argon2id</strong>
+              <span>Password Security</span>
+            </div>
+            <div class="hero-metric">
+              <strong>MinIO S3</strong>
+              <span>Object Storage</span>
+            </div>
+            <div class="hero-metric">
+              <strong>3-Container</strong>
+              <span>Docker Stack</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="cloud-stage">
+            <div class="cloud-aura"></div>
+
+            <div class="floating-file ff-1">
+              <div class="floating-file-badge" style="background: linear-gradient(135deg, #0ea5e9, #2563eb);">PDF</div>
+              <div class="floating-file-info">
+                <strong>Architecture.pdf</strong>
+                <span>2.4 MB • Encrypted</span>
+              </div>
+            </div>
+
+            <div class="floating-file ff-2">
+              <div class="floating-file-badge" style="background: linear-gradient(135deg, #10b981, #059669);">CSV</div>
+              <div class="floating-file-info">
+                <strong>Telemetry.csv</strong>
+                <span>840 KB • Verified</span>
+              </div>
+            </div>
+
+            <div class="floating-file ff-3">
+              <div class="floating-file-badge" style="background: linear-gradient(135deg, #a855f7, #7c3aed);">PNG</div>
+              <div class="floating-file-info">
+                <strong>Diagram.png</strong>
+                <span>1.8 MB • Preview Ready</span>
+              </div>
+            </div>
+
+            <div class="floating-file ff-4">
+              <div class="floating-file-badge" style="background: linear-gradient(135deg, #f59e0b, #d97706);">ZIP</div>
+              <div class="floating-file-info">
+                <strong>Release_v1.zip</strong>
+                <span>14.2 MB • Stored</span>
+              </div>
+            </div>
+
+            <div class="cloud-core-card">
+              <svg class="cloud-core-svg" viewBox="0 0 120 92" fill="none">
+                <defs>
+                  <linearGradient id="heroCloudGrad" x1="16" y1="12" x2="104" y2="82" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#38BDF8" />
+                    <stop offset="55%" stop-color="#6366F1" />
+                    <stop offset="100%" stop-color="#A855F7" />
+                  </linearGradient>
+                </defs>
+                <path d="M31 74H91C101.5 74 110 65.5 110 55C110 45.1 102.5 37 92.8 36.1C89.5 23.1 77.7 13.5 63.6 13.5C47.7 13.5 34.6 25.7 33.4 41.3C23.4 42.9 15.8 51.4 15.8 61.7C15.8 68.5 21.3 74 28.1 74H31Z" fill="url(#heroCloudGrad)" fill-opacity="0.24" stroke="url(#heroCloudGrad)" stroke-width="3" />
+                <rect x="44" y="44" width="32" height="20" rx="5" fill="url(#heroCloudGrad)" />
+                <circle cx="53" cy="54" r="2.5" fill="#FFFFFF" />
+                <circle cx="67" cy="54" r="2.5" fill="#FFFFFF" />
+              </svg>
+              <div class="cloud-core-title">BIGSKY AI DATA CONTAINER</div>
+              <div class="cloud-core-sub">Bucket: bigsky-files • FastAPI + Boto3</div>
+              <div class="cloud-status-pill">
+                <span style="width: 7px; height: 7px; border-radius: 50%; background: #10b981;"></span>
+                S3 Object Vault Active
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Platform Capabilities</span>
+          <h2 class="section-title">Built for Modern Cloud Storage Workflows</h2>
+          <p class="section-desc">
+            Every layer of BIGSKY AI DATA CONTAINER is engineered for security, speed, and clean operational visibility.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+            </div>
+            <h3>Secure User Authentication</h3>
+            <p>Account registration and login protected by Argon2id password hashing, signed JWT tokens, and server-side logout revocation.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
+              </svg>
+            </div>
+            <h3>Cloud File Storage</h3>
+            <p>Isolated per-user object namespaces persisted inside S3-compatible MinIO buckets through the official Boto3 SDK.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="17 8 12 3 7 8" /><line x1="12" y1="3" x2="12" y2="15" />
+              </svg>
+            </div>
+            <h3>Fast File Upload and Download</h3>
+            <p>Multi-file drag-and-drop uploads with real-time progress tracking and streaming downloads that preserve original filenames.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" />
+              </svg>
+            </div>
+            <h3>File Metadata Management</h3>
+            <p>Inspect live MinIO attributes including MIME type, ETag, bucket name, object key, size, upload timestamp, and last modified date.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+            </div>
+            <h3>Easy File Management</h3>
+            <p>Search, filter by category, sort by name, date, or size, preview supported formats, and remove objects with confirmation dialogs.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="7" width="20" height="14" rx="2" /><path d="M16 3h-8v4h8V3z" />
+              </svg>
+            </div>
+            <h3>Containerized Deployment</h3>
+            <p>Three-container Docker Compose topology separating NGINX frontend, FastAPI REST backend, and MinIO object storage with persistent volumes.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="glass-card about-card">
+          <div>
+            <span class="section-kicker">About BigSky</span>
+            <h2 class="section-title">Private Cloud Storage Without Compromise</h2>
+            <p class="section-desc" style="margin-bottom: 1rem;">
+              <strong>BIGSKY AI DATA CONTAINER</strong> was designed to provide individuals and teams with full sovereignty over their digital files inside a self-hosted, containerized cloud environment.
+            </p>
+            <p class="section-desc">
+              Instead of relying on opaque third-party drives, BigSky pairs a responsive NGINX web console and FastAPI REST service with industry-standard MinIO S3 object storage—delivering reliable storage, strict per-user access isolation, live metadata inspection, and full audit activity logging.
+            </p>
+          </div>
+
+          <div class="about-stack">
+            <div class="stack-pill">
+              <strong>Frontend Layer</strong>
+              <span>HTML5, CSS3, ES6 JavaScript served via NGINX</span>
+            </div>
+            <div class="stack-pill">
+              <strong>Backend API</strong>
+              <span>Python FastAPI + OpenAPI Swagger Docs</span>
+            </div>
+            <div class="stack-pill">
+              <strong>Object Storage</strong>
+              <span>MinIO S3-Compatible Engine + Boto3 SDK</span>
+            </div>
+            <div class="stack-pill">
+              <strong>Security & Audit</strong>
+              <span>Argon2id Hashing, JWT & Activity Logs</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <img src="assets/logo.svg" alt="BigSky Logo" style="width: 28px; height: 28px;" />
+        <span style="font-size: 0.9rem; font-weight: 700; color: #ffffff;">BIGSKY AI DATA CONTAINER</span>
+      </div>
+      <div>
+        &copy; 2026 BIGSKY AI DATA CONTAINER. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/landing.js"></script>
+</body>
+</html>
